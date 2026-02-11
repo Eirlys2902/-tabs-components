@@ -96,7 +96,7 @@
             color: var(--grey-txt);
             font-size: 14px;
             flex-shrink: 0;
-            margin-right: 2px;
+            margin-right: 4px;
         }
 
         .nav {
@@ -113,8 +113,8 @@
             cursor: pointer;
             padding-top: 12px;
             padding-bottom: 12px;
-            padding-left: 15px;
-            padding-right: 15px;
+            padding-left: 16px;
+            padding-right: 16px;
             font-size: 13px;
             font-weight: 700;
             color: var(--grey-txt);
@@ -199,6 +199,11 @@
             border-radius: 2px;
         }
 
+        .style-5 .btn {
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
         .style-5 .mark {
             height: 100%;
             border-radius: 12px;
@@ -221,16 +226,15 @@
         }
 
         .style-7 {
-            padding-bottom: 0px;
+            background: var(--grey-bg);
         }
 
         .style-7 .mark {
-            height: 100%;
-            border-radius: 12px 12px 0px 0px;
+            height: calc(100% - 12px);
+            top: 6px;
             background: var(--white);
-            box-shadow: 0px 2px 8px rgba(0,0,0,0.05);
-            top: 0px;
-            bottom: 0px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+            border-radius: 12px;
         }
 
         .style-8 {
@@ -239,11 +243,11 @@
         }
 
         .style-8 .mark {
-            height: 100%;
-            border-radius: 12px 12px 0px 0px;
-            background: var(--white);
-            top: 0px;
+            height: calc(100% - 6px);
             bottom: 0px;
+            top: auto;
+            background: var(--white);
+            border-radius: 12px 12px 0px 0px;
         }
 
         .style-8 .btn.active {
@@ -262,12 +266,15 @@
                 font-size: 11px;
             }
             .box {
-                padding: 4px;
+                padding-top: 4px;
+                padding-bottom: 4px;
+                padding-left: 4px;
+                padding-right: 4px;
                 border-radius: 14px;
             }
             .side {
-                width: 28px;
-                height: 28px;
+                width: 26px;
+                height: 26px;
                 font-size: 11px;
             }
             .btn {
@@ -275,14 +282,18 @@
                 padding-right: 4px;
                 padding-top: 8px;
                 padding-bottom: 8px;
-                font-size: 10px;
+                font-size: 9px;
                 gap: 4px;
             }
             .btn i {
-                font-size: 13px;
+                font-size: 12px;
             }
             .style-4 .btn i {
                 font-size: 14px;
+            }
+            .style-5 .btn {
+                padding-left: 4px;
+                padding-right: 4px;
             }
         }
     </style>
@@ -370,7 +381,7 @@
     <div class="container">
         <div class="num">6</div>
         <div class="box style-6">
-            <div class="nav" data-type="line" data-w="50">
+            <div class="nav" data-type="line" data-w="60">
                 <div class="mark"></div>
                 <button class="btn"><i class="far fa-list-alt"></i>All</button>
                 <button class="btn active"><i class="far fa-newspaper"></i>News</button>
