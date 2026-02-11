@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>tabs components</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --blue: #3b82f6;
+            --blue-grad: linear-gradient(135deg, #0061ff, #60efff);
+            --blue-soft: #eff6ff;
+            --grey-bg: #f1f5f9;
+            --grey-txt: #94a3b8;
+            --white: #ffffff;
+            --speed: 0.4s;
+        }
+
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: #f8fbff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 1050px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .num {
+            width: 36px;
+            height: 36px;
+            background: #eaefff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #4b59ff;
+            flex-shrink: 0;
+            font-size: 13px;
+        }
+
+        .box {
+            background: var(--white);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            padding-top: 6px;
+            padding-left: 6px;
+            padding-right: 6px;
+            padding-bottom: 6px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.02);
+            border-width: 1px;
+            border-style: solid;
+            border-color: rgba(0,0,0,0.01);
+            overflow: hidden;
+        }
+
+        .side {
+            width: 34px;
+            height: 34px;
+            border-width: 1px;
+            border-style: solid;
+            border-color: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--grey-txt);
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-right: 2px;
+        }
+
+        .nav {
+            display: flex;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            padding-left: 15px;
+            padding-right: 15px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--grey-txt);
+            transition-property: color;
+            transition-duration: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            z-index: 1;
+            white-space: nowrap;
+            min-width: 0px;
+        }
+
+        .btn.active {
+            color: var(--blue);
+        }
+
+        .btn i {
+            font-size: 16px;
+        }
+
+        .mark {
+            position: absolute;
+            left: 0px;
+            transition-duration: var(--speed);
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+
+        .style-1 .nav,
+        .style-2 .nav,
+        .style-3 .nav {
+            justify-content: center;
+        }
+
+        .style-1 .mark {
+            height: 100%;
+            border-radius: 12px;
+            background: var(--blue-soft);
+            top: 0px;
+        }
+
+        .style-2 .mark {
+            height: 100%;
+            border-radius: 12px;
+            background: var(--blue-grad);
+            top: 0px;
+        }
+
+        .style-2 .btn.active {
+            color: var(--white);
+        }
+
+        .style-3 .mark {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--blue);
+            bottom: 5px;
+        }
+
+        .style-4 .btn,
+        .style-5 .btn,
+        .style-6 .btn,
+        .style-7 .btn,
+        .style-8 .btn {
+            flex: 1;
+        }
+
+        .style-4 .btn {
+            flex-direction: column;
+            padding-top: 14px;
+            padding-bottom: 14px;
+            gap: 4px;
+        }
+
+        .style-4 .mark {
+            height: 2px;
+            background: var(--blue);
+            bottom: 0px;
+            border-radius: 2px;
+        }
+
+        .style-5 .mark {
+            height: 100%;
+            border-radius: 12px;
+            background: var(--blue-soft);
+            border-width: 1px;
+            border-style: solid;
+            border-color: #dbeafe;
+            top: 0px;
+        }
+
+        .style-6 {
+            padding-bottom: 0px;
+        }
+
+        .style-6 .mark {
+            height: 3px;
+            background: var(--blue);
+            bottom: 0px;
+            border-radius: 3px 3px 0px 0px;
+        }
+
+        .style-7 {
+            padding-bottom: 0px;
+        }
+
+        .style-7 .mark {
+            height: 100%;
+            border-radius: 12px 12px 0px 0px;
+            background: var(--white);
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.05);
+            top: 0px;
+            bottom: 0px;
+        }
+
+        .style-8 {
+            background: var(--grey-bg);
+            padding-bottom: 0px;
+        }
+
+        .style-8 .mark {
+            height: 100%;
+            border-radius: 12px 12px 0px 0px;
+            background: var(--white);
+            top: 0px;
+            bottom: 0px;
+        }
+
+        .style-8 .btn.active {
+            color: var(--blue);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 10px;
+                padding-right: 10px;
+                gap: 8px;
+            }
+            .num {
+                width: 28px;
+                height: 28px;
+                font-size: 11px;
+            }
+            .box {
+                padding: 4px;
+                border-radius: 14px;
+            }
+            .side {
+                width: 28px;
+                height: 28px;
+                font-size: 11px;
+            }
+            .btn {
+                padding-left: 4px;
+                padding-right: 4px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+                font-size: 10px;
+                gap: 4px;
+            }
+            .btn i {
+                font-size: 13px;
+            }
+            .style-4 .btn i {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="num">1</div>
+        <div class="box style-1">
+            <div class="nav" data-type="full">
+                <div class="mark"></div>
+                <div class="side"><i class="fas fa-bars"></i></div>
+                <button class="btn">All</button>
+                <button class="btn active">News</button>
+                <button class="btn">Trending</button>
+                <button class="btn">For you</button>
+                <button class="btn">Following</button>
+                <button class="btn">Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="num">2</div>
+        <div class="box style-2">
+            <div class="nav" data-type="full">
+                <div class="mark"></div>
+                <div class="side"><i class="fas fa-bars"></i></div>
+                <button class="btn">All</button>
+                <button class="btn active">News</button>
+                <button class="btn">Trending</button>
+                <button class="btn">For you</button>
+                <button class="btn">Following</button>
+                <button class="btn">Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="num">3</div>
+        <div class="box style-3">
+            <div class="nav" data-type="dot">
+                <div class="mark"></div>
+                <div class="side"><i class="fas fa-bars"></i></div>
+                <button class="btn">All</button>
+                <button class="btn active">News</button>
+                <button class="btn">Trending</button>
+                <button class="btn">For you</button>
+                <button class="btn">Following</button>
+                <button class="btn">Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="num">4</div>
+        <div class="box style-4">
+            <div class="nav" data-type="line" data-w="45">
+                <div class="mark"></div>
+                <button class="btn"><i class="far fa-list-alt"></i>All</button>
+                <button class="btn active"><i class="far fa-newspaper"></i>News</button>
+                <button class="btn"><i class="fas fa-fire"></i>Trending</button>
+                <button class="btn"><i class="far fa-heart"></i>For you</button>
+                <button class="btn"><i class="far fa-user-circle"></i>Following</button>
+                <button class="btn"><i class="far fa-star"></i>Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="num">5</div>
+        <div class="box style-5">
+            <div class="nav" data-type="full">
+                <div class="mark"></div>
+                <button class="btn"><i class="far fa-list-alt"></i>All</button>
+                <button class="btn active"><i class="far fa-newspaper"></i>News</button>
+                <button class="btn"><i class="fas fa-fire"></i>Trending</button>
+                <button class="btn"><i class="far fa-heart"></i>For you</button>
+                <button class="btn"><i class="far fa-user-circle"></i>Following</button>
+                <button class="btn"><i class="far fa-star"></i>Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="num">6</div>
+        <div class="box style-6">
+            <div class="nav" data-type="line" data-w="50">
+                <div class="mark"></div>
+                <button class="btn"><i class="far fa-list-alt"></i>All</button>
+                <button class="btn active"><i class="far fa-newspaper"></i>News</button>
+                <button class="btn"><i class="fas fa-fire"></i>Trending</button>
+                <button class="btn"><i class="far fa-heart"></i>For you</button>
+                <button class="btn"><i class="far fa-user-circle"></i>Following</button>
+                <button class="btn"><i class="far fa-star"></i>Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="num">7</div>
+        <div class="box style-7">
+            <div class="nav" data-type="full">
+                <div class="mark"></div>
+                <button class="btn"><i class="far fa-list-alt"></i>All</button>
+                <button class="btn active"><i class="far fa-newspaper"></i>News</button>
+                <button class="btn"><i class="fas fa-fire"></i>Trending</button>
+                <button class="btn"><i class="far fa-heart"></i>For you</button>
+                <button class="btn"><i class="far fa-user-circle"></i>Following</button>
+                <button class="btn"><i class="far fa-star"></i>Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="num">8</div>
+        <div class="box style-8">
+            <div class="nav" data-type="full">
+                <div class="mark"></div>
+                <button class="btn"><i class="far fa-list-alt"></i>All</button>
+                <button class="btn active"><i class="far fa-newspaper"></i>News</button>
+                <button class="btn"><i class="fas fa-fire"></i>Trending</button>
+                <button class="btn"><i class="far fa-heart"></i>For you</button>
+                <button class="btn"><i class="far fa-user-circle"></i>Following</button>
+                <button class="btn"><i class="far fa-star"></i>Subscribed</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function move(nav) {
+            const btn = nav.querySelector('.btn.active');
+            const mark = nav.querySelector('.mark');
+            if (!btn || !mark) return;
+            const x = btn.offsetLeft;
+            const w = btn.offsetWidth;
+            const type = nav.dataset.type;
+            if (type === 'full') {
+                mark.style.width = w + "px";
+                mark.style.left = x + "px";
+            } else if (type === 'dot') {
+                mark.style.left = (x + (w - 5) / 2) + "px";
+            } else if (type === 'line') {
+                const lw = parseInt(nav.dataset.w) || w;
+                const finalW = Math.min(lw, w);
+                mark.style.width = finalW + "px";
+                mark.style.left = (x + (w - finalW) / 2) + "px";
+            }
+        }
+        const run = () => {
+            document.querySelectorAll('.nav').forEach(nav => {
+                nav.querySelectorAll('.btn').forEach(btn => {
+                    btn.onclick = () => {
+                        nav.querySelector('.btn.active').classList.remove('active');
+                        btn.classList.add('active');
+                        move(nav);
+                    };
+                });
+                move(nav);
+            });
+        };
+        document.fonts.ready.then(run);
+        window.onresize = () => {
+            document.querySelectorAll('.nav').forEach(move);
+        };
+    </script>
+</body>
+</html>
