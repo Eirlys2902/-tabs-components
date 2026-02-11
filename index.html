@@ -80,7 +80,6 @@
             border-width: 1px;
             border-style: solid;
             border-color: rgba(0,0,0,0.01);
-            overflow: hidden;
         }
 
         .side {
@@ -103,7 +102,6 @@
             display: flex;
             flex: 1;
             position: relative;
-            overflow: hidden;
             align-items: center;
         }
 
@@ -199,9 +197,13 @@
             border-radius: 2px;
         }
 
+        .style-5 .nav {
+            overflow: hidden;
+        }
+
         .style-5 .btn {
-            padding-left: 8px;
-            padding-right: 8px;
+            padding-left: 10px;
+            padding-right: 10px;
         }
 
         .style-5 .mark {
@@ -214,7 +216,7 @@
             top: 0px;
         }
 
-        .style-6 {
+        .style-6 .nav {
             padding-bottom: 0px;
         }
 
@@ -226,24 +228,46 @@
         }
 
         .style-7 {
+            padding-top: 10px;
+            padding-bottom: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .style-7 .nav {
             background: var(--grey-bg);
+            border-radius: 15px;
+            padding-top: 4px;
+            padding-bottom: 4px;
+            padding-left: 4px;
+            padding-right: 4px;
         }
 
         .style-7 .mark {
-            height: calc(100% - 12px);
-            top: 6px;
+            height: calc(100% - 10px);
+            top: 5px;
             background: var(--white);
-            box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.06);
             border-radius: 12px;
         }
 
         .style-8 {
+            padding-top: 2px;
+            padding-bottom: 8px;
+        }
+
+        .style-8 .nav {
             background: var(--grey-bg);
+            border-radius: 12px 12px 0px 0px;
+            padding-top: 4px;
+            padding-left: 4px;
+            padding-right: 4px;
             padding-bottom: 0px;
+            align-items: flex-end;
         }
 
         .style-8 .mark {
-            height: calc(100% - 6px);
+            height: calc(100% - 2px);
             bottom: 0px;
             top: auto;
             background: var(--white);
@@ -266,15 +290,12 @@
                 font-size: 11px;
             }
             .box {
-                padding-top: 4px;
-                padding-bottom: 4px;
-                padding-left: 4px;
-                padding-right: 4px;
+                padding: 4px;
                 border-radius: 14px;
             }
             .side {
-                width: 26px;
-                height: 26px;
+                width: 28px;
+                height: 28px;
                 font-size: 11px;
             }
             .btn {
@@ -282,7 +303,7 @@
                 padding-right: 4px;
                 padding-top: 8px;
                 padding-bottom: 8px;
-                font-size: 9px;
+                font-size: 10px;
                 gap: 4px;
             }
             .btn i {
@@ -291,9 +312,14 @@
             .style-4 .btn i {
                 font-size: 14px;
             }
-            .style-5 .btn {
-                padding-left: 4px;
-                padding-right: 4px;
+            .style-7, .style-8 {
+                padding: 4px;
+            }
+            .style-7 .nav, .style-8 .nav {
+                border-radius: 10px;
+            }
+            .style-8 .nav {
+                border-radius: 10px 10px 0px 0px;
             }
         }
     </style>
